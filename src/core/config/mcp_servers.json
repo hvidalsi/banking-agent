@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "banking-mcp-server": {
+      "url": "http://localhost:5000/mcp",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0LXVzZXItMTIzIiwiaXNzIjoiaHR0cHM6Ly90ZXN0LnlvdXJjb21wYW55LmNvbSIsImlhdCI6MTc2MTE3MjU0MSwiZXhwIjoxODMxMTcyNTQxLCJhdWQiOiJ0ZXN0LW1jcC1zZXJ2ZXIiLCJzY29wZSI6InJlYWQgd3JpdGUgYWRtaW4ifQ.PBuab8Tt4tyep21olpb3XIiIa1AsovKDue9iOpPiwF7PUxOKKI_53nJ6aHZo2-wbxy5Y3ad-2QijjBqhXE0fE5TsSpceK8OxIJDiFKIEaDAgP0Laxwrz7uX_vH77UyIga-mWmvaFzUhZRpfcOZyE30BjXydOPq1xx9RlxGTIDq6MizuxsAX_8SlC0-NmqV8TV8JEgNLqe3SBQMfGClz2bFkJYLZvDfvTKfWUz7-_19vQ8l7RNpzUF6CInvHOwtT7r29r4uVrQJ9BFDF7OVU8Y2NL1j08nOH42UmPGM_sAgqx_iWAw4gwPuKbv3mxN5JuRV0gNPkfZddiJ2Kqxb7yEQ"
+      },
+      "transport": "streamable_http"
+    }
+  }
+}
