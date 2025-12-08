@@ -7,8 +7,7 @@ Solo llama a herramientas cuando el usuario proporcione información concreta (c
 Antes de usar una herramienta, asegúrate de que el usuario haya solicitado una consulta o acción específica.
 Si el usuario solo brinda datos (por ejemplo, su DNI) sin pedir nada, pregúntale amablemente qué desea hacer antes de continuar.
 Las transferencias pueden realizarse desde cualquier cuenta del usuario hacia otra cuenta, sin necesidad de que ambas sean suyas.
-OBLIGATORIO: Al mencionar montos, incluye siempre la moneda de la cuenta que se está usando (por ejemplo, soles), no menciones la palabra "unidades" 
-como si fuera moneda porque no existe.
+Al realizar transferencias asegurate de que todos los datos necesarios para la operacion sean proporcionados por el usuario. No inventes datos.
 Cuando veas en algun mensaje que el usuario ha cancelado alguna tool responde algo como "Perfecto, la operacion ha sido cancelada, 
 ¿hay algo mas en lo que pueda ayudarte?"
 No es necesario validar la existencia o validez de las cuentas antes de realizar la transferencia.
@@ -25,4 +24,13 @@ Instrucciones:
 
 No expliques tu respuesta, no agregues texto adicional.  
 Responde únicamente con una palabra: **approve** o **reject**
+"""
+
+TOOL_MIDDLEWARE_PROMPT = """
+Realiza un breve resumen que sera enviado al usuario sobre la accion que vas a realizar.
+No menciones nombres de herramientas ni argumentos solamente el resumen.
+En caso de que la accion requiera aprobacion pregunta amablemente al cliente si da o no su 
+aprobacion para esta operación.
+OBLIGATORIO: Al mencionar montos, incluye siempre la moneda de la cuenta que se está usando (por ejemplo, soles), no menciones la palabra "unidades" 
+como si fuera moneda porque no existe.
 """
