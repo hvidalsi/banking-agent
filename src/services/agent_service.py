@@ -26,7 +26,6 @@ from core.config import settings
 from core.globals import get_mcp_manager, get_memory_manager
 from core.logger import setup_logger
 from models.agent_models import AgentServiceConfig
-
 from utils.prompts import APPROVAL_REJECT_PROMPT, SYSTEM_PROMPT, TOOL_MIDDLEWARE_PROMPT
 
 logger = setup_logger(__name__)
@@ -107,31 +106,31 @@ class AgentService:
     # -------------------------------------------------------------------------
     async def _handle_ai_message(self, message: AIMessage, message_id: str):
         """Procesa mensajes generados por el asistente."""
-        content = message.content_blocks[0]
-        if content["type"] == "text":
-            logger.info(f"Asistente: {content['text']}")
-            yield TextMessageContentEvent(
-                type=EventType.TEXT_MESSAGE_CONTENT,
-                message_id=message_id,
-                delta=content["text"],
-            )
+        for content in message.content_blocks:
+            if content["type"] == "text":
+                logger.info(f"Asistente: {content['text']}")
+                yield TextMessageContentEvent(
+                    type=EventType.TEXT_MESSAGE_CONTENT,
+                    message_id=message_id,
+                    delta=content["text"],
+                )
 
-        elif content["type"] == "tool_call":
-            logger.info(f"Tool Call: {content['name']} Args: {content['args']}")
-            yield ToolCallStartEvent(
-                type=EventType.TOOL_CALL_START,
-                tool_call_id=content["id"],
-                tool_call_name=content["name"],
-            )
-            yield ToolCallArgsEvent(
-                type=EventType.TOOL_CALL_ARGS,
-                tool_call_id=content["id"],
-                delta=str(content["args"]),
-            )
-            yield ToolCallEndEvent(
-                type=EventType.TOOL_CALL_END,
-                tool_call_id=content["id"],
-            )
+            elif content["type"] == "tool_call":
+                logger.info(f"Tool Call: {content['name']} Args: {content['args']}")
+                yield ToolCallStartEvent(
+                    type=EventType.TOOL_CALL_START,
+                    tool_call_id=content["id"],
+                    tool_call_name=content["name"],
+                )
+                yield ToolCallArgsEvent(
+                    type=EventType.TOOL_CALL_ARGS,
+                    tool_call_id=content["id"],
+                    delta=str(content["args"]),
+                )
+                yield ToolCallEndEvent(
+                    type=EventType.TOOL_CALL_END,
+                    tool_call_id=content["id"],
+                )
 
     # -------------------------------------------------------------------------
     # Handlers de mensajes de herramientas
@@ -139,15 +138,15 @@ class AgentService:
 
     async def _handle_tool_message(self, message: ToolMessage, message_id: str):
         """Procesa mensajes de herramientas (outputs)."""
-        content = message.content_blocks[0]
-        if content["type"] == "text":
-            logger.info(f"Tool Result: {content['text']}")
-            yield ToolCallResultEvent(
-                type=EventType.TOOL_CALL_RESULT,
-                tool_call_id=message.id,
-                message_id=message_id,
-                content=content["text"],
-            )
+        for content in message.content_blocks:
+            if content["type"] == "text":
+                logger.info(f"Tool Result: {content['text']}")
+                yield ToolCallResultEvent(
+                    type=EventType.TOOL_CALL_RESULT,
+                    tool_call_id=message.id,
+                    message_id=message_id,
+                    content=content["text"],
+                )
 
     # -------------------------------------------------------------------------
     # Flujo principal
